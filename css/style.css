@@ -1,0 +1,934 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&family=Amiri:wght@400;700&display=swap');
+
+/* =================================
+   1. COLOR PALETTE
+================================= */
+
+:root {
+    --cream: #faf6ef;
+    --paper: #fffdf8;
+    --sage: #e9ede3;
+    --sage-dark: #a5b39a;
+    --green: #667c62;
+    --dark-green: #465b47;
+    --gold: #b99b70;
+    --pink: #d9b8b2;
+    --text: #596958;
+    --muted: #8b9181;
+}
+
+/* =================================
+   2. GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none !important;
+}
+
+::selection {
+    background: #dce4d4;
+    color: var(--dark-green);
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 2;
+    color: var(--muted);
+}
+
+.description {
+    max-width: 500px;
+    font-size: 13px;
+    line-height: 2.1;
+    color: #737d70;
+    letter-spacing: 0.15px;
+}
+
+.arabic {
+    font-family: 'Amiri', serif;
+    font-size: 32px;
+    line-height: 1.9;
+    color: var(--dark-green);
+    direction: rtl;
+}
+
+.verse-reference {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--gold);
+}
+
+/* =================================
+   3. BUTTON
+================================= */
+
+button,
+.action-button {
+    display: inline-block;
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    margin-top: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+button:hover,
+.action-button:hover {
+    background: var(--dark-green);
+    border-color: var(--dark-green);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(70, 93, 72, 0.15);
+}
+
+/* =================================
+   4. COVER
+================================= */
+
+.cover {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(214, 194, 175, 0.20), transparent 35%),
+        radial-gradient(ellipse at 90% 90%, rgba(183, 199, 170, 0.25), transparent 35%),
+        var(--cream);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cover-frame {
+    width: 100%;
+    max-width: 430px;
+    min-height: 600px;
+    padding: 55px 25px;
+
+    border: 1px solid var(--gold);
+    outline: 1px solid rgba(185, 155, 112, 0.5);
+    outline-offset: 8px;
+
+    background: rgba(255, 253, 248, 0.65);
+    backdrop-filter: blur(3px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+.cover-frame::before,
+.cover-frame::after {
+    content: "✧";
+    position: absolute;
+    color: var(--gold);
+    font-size: 24px;
+}
+
+.cover-frame::before {
+    top: 12px;
+    left: 15px;
+}
+
+.cover-frame::after {
+    bottom: 12px;
+    right: 15px;
+}
+
+.cover .arabic {
+    font-size: 27px;
+    margin-bottom: 28px;
+}
+
+.cover h1 {
+    font-size: clamp(55px, 12vw, 75px);
+    line-height: 0.95;
+    margin: 30px 0;
+    color: var(--dark-green);
+}
+
+.cover h1 span {
+    display: block;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 45px;
+    margin: 12px 0;
+}
+
+.small-divider {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 25px;
+}
+
+.cover-date {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--green);
+}
+
+.guest-box {
+    margin-top: 55px;
+    font-size: 12px;
+    line-height: 2;
+    color: var(--text);
+}
+
+.guest-box strong {
+    font-weight: 500;
+}
+
+/* Cover decorations lama tetap dipertahankan */
+.cover-flower {
+    position: absolute;
+    color: var(--pink);
+    opacity: 0.55;
+    filter: blur(0.3px);
+}
+
+.flower-one {
+    top: 5%;
+    left: 5%;
+    font-size: clamp(65px, 12vw, 110px);
+    transform: rotate(-20deg);
+}
+
+.flower-two {
+    bottom: 5%;
+    right: 5%;
+    font-size: clamp(75px, 13vw, 120px);
+    transform: rotate(20deg);
+    color: var(--sage-dark);
+}
+
+.cover-leaf {
+    position: absolute;
+    right: 12%;
+    top: 18%;
+    font-size: 85px;
+    color: var(--gold);
+    opacity: 0.35;
+    transform: rotate(20deg);
+}
+
+/* =================================
+   5. MAIN SECTIONS
+================================= */
+
+#mainInvitation {
+    width: 100%;
+    overflow: hidden;
+}
+
+.section {
+    min-height: 480px;
+    width: 100%;
+    padding: 115px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.section h2 {
+    font-size: clamp(34px, 7vw, 45px);
+    line-height: 1.15;
+    color: var(--dark-green);
+}
+
+.section .eyebrow {
+    color: var(--muted);
+}
+
+.section > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* =================================
+   6. FLORAL CORNER
+================================= */
+
+.section::before,
+.section::after,
+.cover::before,
+.cover::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 255px;
+    background: url("../assets/decorations/flower-corner.png") right bottom / contain no-repeat;
+    pointer-events: none;
+    z-index: 0;
+    animation: sway 6s ease-in-out infinite alternate;
+}
+
+/* kiri atas: diputar 180 derajat */
+.section::before,
+.cover::before {
+    top: 0;
+    left: 0;
+    transform: rotate(180deg);
+    transform-origin: center;
+}
+
+/* kanan bawah: posisi asli gambar */
+.section::after,
+.cover::after {
+    bottom: 0;
+    right: 0;
+    transform-origin: bottom right;
+}
+
+/* =================================
+   7. OPENING
+================================= */
+
+.opening {
+    min-height: 570px;
+
+    background:
+        radial-gradient(ellipse at top left, rgba(216, 190, 183, 0.18), transparent 40%),
+        var(--paper);
+}
+
+.opening .arabic {
+    font-size: 37px;
+    margin-bottom: 10px;
+}
+
+.opening h2 {
+    margin-top: 10px;
+    font-style: italic;
+    font-size: clamp(40px, 8vw, 52px);
+}
+
+.opening .description {
+    max-width: 530px;
+}
+
+.bird-decoration {
+    font-size: 40px;
+    color: var(--gold);
+    margin-top: 15px;
+}
+
+/* =================================
+   8. QURAN VERSE
+================================= */
+
+.quran-section {
+    background:
+        radial-gradient(ellipse at bottom right, rgba(201, 213, 189, 0.3), transparent 45%),
+        var(--sage);
+
+    padding-left: 30px;
+    padding-right: 30px;
+
+    border-top: 1px solid rgba(185, 155, 112, 0.2);
+    border-bottom: 1px solid rgba(185, 155, 112, 0.2);
+}
+
+.quran-section h2 {
+    font-style: italic;
+}
+
+.quran-section .description {
+    max-width: 620px;
+    padding: 25px 20px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.8;
+    color: #64745f;
+
+    border-top: 1px solid rgba(185, 155, 112, 0.35);
+    border-bottom: 1px solid rgba(185, 155, 112, 0.35);
+}
+
+/* =================================
+   9. COUPLE
+================================= */
+
+.couple {
+    background:
+        radial-gradient(ellipse at top right, rgba(221, 190, 184, 0.20), transparent 40%),
+        var(--paper);
+
+    padding-top: 125px;
+    padding-bottom: 125px;
+}
+
+.couple-heading {
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.couple-name {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 20px;
+
+    background: rgba(250, 246, 239, 0.65);
+    border: 1px solid rgba(185, 155, 112, 0.25);
+    border-radius: 3px;
+}
+
+.couple-name h2 {
+    font-size: clamp(42px, 9vw, 58px);
+    color: var(--green);
+    margin-bottom: 4px;
+}
+
+.couple-name p {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 2;
+    color: #778273;
+}
+
+.couple-name .couple-title {
+    font-size: 13px;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-style: italic;
+    color: var(--gold);
+    line-height: 1;
+}
+
+/* =================================
+   10. COUNTDOWN
+================================= */
+
+.countdown-section {
+    min-height: 530px;
+
+    background:
+        radial-gradient(ellipse at top left, rgba(213, 191, 174, 0.20), transparent 45%),
+        var(--cream);
+}
+
+.countdown-section h2 {
+    font-style: italic;
+}
+
+.countdown {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 28px 0;
+}
+
+.time-box {
+    width: 88px;
+    min-height: 105px;
+    padding: 15px 5px;
+
+    border: 1px solid rgba(185, 155, 112, 0.45);
+    border-radius: 3px;
+
+    background: rgba(255, 253, 248, 0.95);
+    color: var(--green);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    box-shadow: 0 8px 25px rgba(83, 107, 85, 0.08);
+}
+
+.time-box strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 500;
+    color: var(--dark-green);
+}
+
+.time-box span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* =================================
+   11. EVENT
+================================= */
+
+.event-section {
+    background: var(--sage);
+}
+
+.event-section h2 {
+    font-style: italic;
+}
+
+.event-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 750px;
+}
+
+.event-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 45px 30px;
+
+    border: 1px solid rgba(185, 155, 112, 0.45);
+    border-radius: 3px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 253, 248, 0.98),
+        rgba(248, 245, 235, 0.9)
+    );
+
+    box-shadow: 0 12px 30px rgba(83, 107, 85, 0.07);
+}
+
+.event-icon {
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.event-card h3 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: var(--green);
+}
+
+.event-card p {
+    font-size: 12px;
+    line-height: 2;
+    color: #778273;
+}
+
+.event-note {
+    max-width: 350px;
+    font-size: 10px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* =================================
+   12. LOCATION
+================================= */
+
+.location-section {
+    background: var(--paper);
+}
+
+.location-section h2 {
+    font-style: italic;
+}
+
+.location-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 38px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    background: rgba(250, 246, 239, 0.8);
+    border: 1px solid rgba(185, 155, 112, 0.4);
+
+    box-shadow: 0 10px 25px rgba(83, 107, 85, 0.06);
+}
+
+.location-card h3 {
+    margin: 10px 0 5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: var(--green);
+}
+
+.location-card p {
+    margin-bottom: 8px;
+    line-height: 1.8;
+}
+
+.location-card .action-button {
+    display: inline-block;
+    margin: 8px auto 0;
+    line-height: 1.5;
+    position: relative;
+}
+
+/* =================================
+   13. RSVP
+================================= */
+
+.rsvp-section {
+    min-height: 500px;
+
+    background:
+        radial-gradient(ellipse at bottom left, rgba(216, 190, 183, 0.20), transparent 45%),
+        var(--sage);
+}
+
+.rsvp-section h2 {
+    font-style: italic;
+}
+
+.rsvp-section .description {
+    max-width: 480px;
+}
+
+.rsvp-section .action-button {
+    margin-top: 5px;
+}
+
+/* =================================
+   14. PRAYER
+================================= */
+
+.prayer-section {
+    padding-top: 120px;
+    padding-bottom: 120px;
+
+    background:
+        radial-gradient(ellipse at top right, rgba(215, 191, 177, 0.20), transparent 45%),
+        var(--paper);
+}
+
+.prayer-section h2 {
+    font-style: italic;
+}
+
+.prayer-arabic {
+    max-width: 650px;
+    padding: 20px 25px;
+
+    font-size: clamp(25px, 6vw, 36px);
+    line-height: 2;
+
+    background: rgba(250, 246, 239, 0.65);
+    border-top: 1px solid rgba(185, 155, 112, 0.3);
+    border-bottom: 1px solid rgba(185, 155, 112, 0.3);
+}
+
+.prayer-section .description {
+    max-width: 500px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.8;
+}
+
+/* =================================
+   15. CLOSING
+================================= */
+
+.closing {
+    min-height: 650px;
+
+    background:
+        radial-gradient(ellipse at top left, rgba(216, 190, 183, 0.20), transparent 40%),
+        radial-gradient(ellipse at bottom right, rgba(183, 199, 170, 0.25), transparent 40%),
+        var(--cream);
+}
+
+.closing h2 {
+    font-style: italic;
+}
+
+.closing .arabic {
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.closing-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.closing-name {
+    color: var(--green);
+    font-size: clamp(45px, 9vw, 60px);
+    margin-top: 5px;
+    border-bottom: 1px solid rgba(185, 155, 112, 0.5);
+    padding-bottom: 12px;
+}
+
+/* =================================
+   16. MUSIC CONTROL
+================================= */
+
+.music-control {
+    text-align: center;
+    margin: 25px auto;
+    padding: 5px 0 20px;
+    background: var(--cream);
+}
+
+#musicButton {
+    background: #657b62;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#musicButton:hover {
+    background: #465d48;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   17. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--dark-green);
+    color: #f8f3e9;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   18. RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+
+    .cover {
+        padding: 30px 22px;
+    }
+
+    .cover-frame {
+        min-height: 550px;
+        padding: 45px 20px;
+    }
+
+    .cover .arabic {
+        font-size: 24px;
+    }
+
+    .flower-one {
+        font-size: 65px;
+    }
+
+    .flower-two {
+        font-size: 75px;
+    }
+
+    .cover-leaf {
+        font-size: 55px;
+    }
+
+    .section {
+        min-height: 430px;
+        padding: 90px 22px;
+    }
+
+    .section::before,
+    .section::after {
+        width: 100px;
+        height: 150px;
+    }
+
+    .cover::before,
+    .cover::after {
+        width: 130px;
+        height: 195px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .arabic {
+        font-size: 27px;
+    }
+
+    .quran-section .description {
+        font-size: 19px;
+        padding: 20px 10px;
+    }
+
+    .couple-name {
+        padding: 25px 15px;
+    }
+
+    .couple-name h2 {
+        font-size: 43px;
+    }
+
+    .time-box {
+        width: 68px;
+        min-height: 88px;
+    }
+
+    .time-box strong {
+        font-size: 32px;
+    }
+
+    .event-card {
+        padding: 35px 20px;
+    }
+
+    .location-card {
+        padding: 30px 18px;
+    }
+
+    .prayer-section .description {
+        font-size: 19px;
+    }
+}
+
+/* =================================
+   19. ANIMASI
+================================= */
+
+/* daun bergoyang */
+.couple-name { position: relative; }
+
+.opening .ornament,
+.closing .ornament { display: inline-block; }
+
+.quran-section h2::after,
+.prayer-section h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 100px;
+    margin: 8px auto 0;
+    background: url("../assets/decorations/leaves.png") center / contain no-repeat;
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+    from { rotate: -2deg; scale: 1; }
+    to   { rotate: 2deg;  scale: 1.04; }
+}
+
+/* isi sampul muncul satu per satu */
+.cover-frame > * { animation: rise 1s ease both; }
+.cover-frame > :nth-child(2) { animation-delay: .15s; }
+.cover-frame > :nth-child(3) { animation-delay: .3s; }
+.cover-frame > :nth-child(4) { animation-delay: .45s; }
+.cover-frame > :nth-child(5) { animation-delay: .6s; }
+.cover-frame > :nth-child(6) { animation-delay: .75s; }
+.cover-frame > :nth-child(7) { animation: rise 1s .9s ease both, pulse 2s 2s infinite; }
+
+/* saat undangan dibuka */
+#mainInvitation { animation: rise 1.2s ease both; }
+
+@keyframes rise {
+    from { opacity: 0; translate: 0 30px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(102,124,98,.5); }
+    100% { box-shadow: 0 0 0 16px rgba(102,124,98,0); }
+}
+
+/* muncul saat digulir */
+.reveal { opacity: 0; translate: 0 35px; transition: opacity .9s ease, translate .9s ease; }
+.reveal.show { opacity: 1; translate: 0 0; }
+
+/* hati & ornamen berdenyut */
+.bird-decoration,
+.event-icon,
+.ampersand { animation: beat 2.4s ease-in-out infinite; }
+
+@keyframes beat { 50% { scale: 1.18; } }
+
+/* kelopak berjatuhan di pinggir layar */
+.petal {
+    position: fixed;
+    top: -20px;
+    width: 11px;
+    height: 15px;
+    border-radius: 100% 0 100% 0;
+    background: var(--pink);
+    opacity: .6;
+    pointer-events: none;
+    z-index: 5;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translate(30px, 110vh) rotate(420deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .petal { display: none; }
+    .reveal { opacity: 1; translate: 0 0; }
+}
+
+/* HP kecil: countdown tetap satu baris */
+@media (max-width: 360px) {
+    .countdown { gap: 8px; }
+    .time-box { width: 62px; }
+}

@@ -1,0 +1,50 @@
+/* Khusus bagian RSVP */
+.rsvp-form {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    outline: 1px solid rgba(185, 155, 112, 0.4);
+    outline-offset: 6px;
+    border-radius: 3px;
+}
+.rsvp-form label,
+.rsvp-form legend { font-size: 12px; color: var(--dark-green); }
+.rsvp-form fieldset { border: 0; }
+.rsvp-form legend { margin-bottom: 8px; }
+.rsvp-form input:not([type="radio"]),
+.rsvp-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    font: 300 16px 'Poppins', sans-serif; /* 16px: iPhone tidak zoom */
+    color: var(--text);
+    background: var(--cream);
+    border: 1px solid rgba(185, 155, 112, 0.45);
+    border-radius: 8px;
+}
+.rsvp-form textarea { resize: vertical; }
+#rsvpCountGroup { display: flex; flex-direction: column; gap: 10px; }
+.rsvp-choices { display: flex; gap: 10px; margin-bottom: 8px; }
+.rsvp-choices label { flex: 1; position: relative; cursor: pointer; }
+.rsvp-choices input { position: absolute; opacity: 0; }
+.rsvp-choices span {
+    display: block;
+    padding: 12px 6px;
+    text-align: center;
+    border: 1px solid var(--sage-dark);
+    border-radius: 30px;
+}
+.rsvp-choices input:checked + span { background: var(--pink); border-color: var(--pink); }
+.rsvp-form input:focus-visible,
+.rsvp-form textarea:focus-visible,
+.rsvp-choices input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
+.rsvp-form button { margin-top: 8px; min-height: 46px; }
+.rsvp-form button:disabled { opacity: 0.6; cursor: wait; }
+.rsvp-status { font-size: 12px; line-height: 1.8; text-align: center; }
+.rsvp-status.error { color: #a4524a; }

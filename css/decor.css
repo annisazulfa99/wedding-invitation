@@ -1,0 +1,55 @@
+/* Dekorasi tambahan */
+.section > .sprays { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.sprays::before,
+.sprays::after {
+    content: ""; position: absolute; width: 90px; height: 210px; opacity: .55;
+    background: url("../assets/decorations/spray.svg") left center / contain no-repeat;
+}
+.sprays::before { left: 0; top: 44%; }
+.sprays::after { right: 0; top: 24%; scale: -1 1; }
+.divider { width: min(270px, 70%); margin-bottom: 18px; }
+.bow { display: block; width: 74px; margin: 0 auto 10px; }
+
+.full-name { white-space: nowrap; font-size: clamp(17px, 5.8vw, 34px) !important; }
+.full-name small { font-size: .62em; color: var(--gold); }
+.couple-name { padding-left: 8px !important; padding-right: 8px !important; width: 100%; max-width: 440px; }
+
+.couple-name::before,
+.event-card::before,
+.location-card::before {
+    content: ""; display: block; height: 55px; margin-bottom: 8px;
+    background: url("../assets/decorations/divider.svg") center / contain no-repeat;
+}
+.couple .ampersand,
+.closing-name {
+    background: url("../assets/decorations/wreath.svg") center / contain no-repeat;
+}
+.couple .ampersand { width: 130px; height: 130px; display: grid; place-items: center; }
+.closing-name { width: 260px; height: 260px; display: grid; place-items: center; }
+.cover { background-color: #fbf6ee; }
+.section { box-shadow: inset 0 0 60px rgba(185, 155, 112, .14); }
+
+.rsvp-note { font-size: 10px; text-align: center; }
+.guestbook { width: 100%; max-width: 400px; margin-top: 40px; }
+.guestbook ul { list-style: none; margin-top: 14px; text-align: left; }
+.guestbook li {
+    padding: 14px 16px; margin-bottom: 10px; overflow-wrap: anywhere;
+    background: var(--paper); border: 1px solid rgba(185, 155, 112, .4); border-radius: 20px 4px;
+}
+.guestbook li p { margin-top: 8px; font-size: 12px; line-height: 1.8; white-space: pre-line; }
+.badge { display: inline-block; margin-left: 8px; padding: 2px 10px; font-size: 10px; background: #dfe7da; border-radius: 20px; }
+.badge.absent { background: #efd9d5; }
+
+/* nama penutup di dalam lingkaran daun */
+.closing .closing-name {
+    width: min(250px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 5px auto 0;
+    padding: 0 80px;
+    border: 0;
+    align-content: center;
+    font-size: 36px;
+    line-height: 1.25;
+    text-align: center;
+}
